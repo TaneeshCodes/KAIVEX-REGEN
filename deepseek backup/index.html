@@ -1,0 +1,2332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kaivex — AI, Web &amp; App Development</title>
+<meta name="description" content="Kaivex builds AI and machine learning products, web platforms, mobile apps, computer vision systems, and custom software." />
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Instrument+Serif:ital@0;1&display=swap');
+
+:root {
+  --bg: #DCEAF5;
+  --bg-soft: #EAF3F8;
+  --ink: #171C25;
+  --muted: #748393;
+  --dark: #000000;
+  --sky1: #8CBCEC;
+  --sky2: #DCEAF5;
+  --peach: #DDAD95;
+  --lavender: #B0AEC6;
+  --harbour: #8CBCEC;
+  --sand: #EBC9AE;
+  --rose: #BF9FA5;
+  --slate: #4C6165;
+  --ice: #BAD9E6;
+  --sub-grey: #5B5A62;
+  --sky-grey: #53697F;
+  --cta-hover: #2E3546;
+  --line: rgba(23, 28, 37, 0.12);
+  --card: rgba(255, 255, 255, 0.6);
+  --maxw: 1200px;
+  --nav-h: 78px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) + 12px);
+  overflow-x: clip;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 500;
+  overflow-x: clip;
+  min-height: 100vh;
+}
+
+img, video, svg {
+  display: block;
+  max-width: 100%;
+}
+
+a { color: inherit; }
+
+button, input, textarea {
+  font: inherit;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 2px solid #315879;
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: min(var(--maxw), 100%);
+  margin-inline: auto;
+  padding-inline: clamp(20px, 5vw, 48px);
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 200;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 14px;
+  text-decoration: none;
+  transform: translateY(-160%);
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* ============================= NAV ============================= */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  height: var(--nav-h);
+  padding: 0 clamp(16px, 4vw, 40px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease;
+}
+
+.nav.is-scrolled,
+.nav.is-open {
+  background: rgba(220, 234, 245, 0.86);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  backdrop-filter: blur(16px) saturate(1.2);
+  box-shadow: 0 1px 0 rgba(23, 28, 37, 0.08);
+}
+
+.nav-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink);
+  flex: 0 0 auto;
+}
+
+.nav-logo img {
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+}
+
+.nav-brand-text {
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  line-height: 1;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.4vw, 32px);
+  list-style: none;
+}
+
+.nav-links a {
+  position: relative;
+  display: inline-block;
+  padding: 6px 0;
+  font-size: 15px;
+  font-weight: 450;
+  letter-spacing: -0.005em;
+  color: #53697F;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--ink);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  transform: scaleX(1);
+}
+
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 16px 0 20px;
+  border-radius: 13px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  flex: 0 0 auto;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.nav-cta:hover {
+  background: var(--cta-hover);
+  transform: translateY(-1px);
+}
+
+.nav-cta svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.mobile-nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid rgba(23, 28, 37, 0.18);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.mobile-nav-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+.mobile-nav-toggle .icon-close { display: none; }
+.nav.is-open .mobile-nav-toggle .icon-open { display: none; }
+.nav.is-open .mobile-nav-toggle .icon-close { display: block; }
+
+/* ============================= HERO ============================= */
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--nav-h) + 42px) 0 64px;
+  overflow: hidden;
+}
+
+.hero::before,
+.hero::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.hero::before {
+  width: min(560px, 60vw);
+  height: min(560px, 60vw);
+  top: -14%;
+  right: -8%;
+  background: radial-gradient(circle, rgba(221, 173, 149, 0.55), rgba(221, 173, 149, 0) 70%);
+}
+
+.hero::after {
+  width: min(620px, 70vw);
+  height: min(620px, 70vw);
+  bottom: -26%;
+  left: -12%;
+  background: radial-gradient(circle, rgba(176, 174, 198, 0.45), rgba(176, 174, 198, 0) 70%);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(36px, 5vw, 76px);
+}
+
+.hero-copy {
+  max-width: 620px;
+  min-width: 0;
+  will-change: transform, opacity;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 14px;
+  border: 1px solid rgba(83, 105, 127, 0.24);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.48);
+  color: #4C6165;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #416E9D;
+  box-shadow: 0 0 0 4px rgba(65, 110, 157, 0.14);
+}
+
+.hero h1 {
+  margin-top: 24px;
+  font-size: clamp(46px, 7.4vw, 106px);
+  font-weight: 560;
+  line-height: 0.94;
+  letter-spacing: -0.052em;
+}
+
+.hero h1 em {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.hero-lead {
+  max-width: 48ch;
+  margin-top: 26px;
+  color: var(--sub-grey);
+  font-size: clamp(16px, 1.35vw, 19px);
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 52px;
+  padding: 0 22px 0 26px;
+  border: 0;
+  border-radius: 15px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 15px;
+  font-weight: 550;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn:hover {
+  background: var(--cta-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(23, 28, 37, 0.18);
+}
+
+.btn svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.btn:hover svg {
+  transform: translateX(3px);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 52px;
+  padding: 0 22px;
+  border: 1px solid rgba(23, 28, 37, 0.2);
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.32);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(23, 28, 37, 0.4);
+  transform: translateY(-2px);
+}
+
+.btn-ghost svg {
+  width: 16px;
+  height: 16px;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin-top: 34px;
+  padding: 0;
+  list-style: none;
+  color: #4F6478;
+  font-size: 13px;
+  font-weight: 450;
+}
+
+.hero-meta li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-meta svg {
+  width: 15px;
+  height: 15px;
+  color: #2F7A55;
+}
+
+.hero-visual {
+  position: relative;
+  min-width: 0;
+  will-change: transform;
+}
+
+.hero-collage {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  margin-inline: auto;
+  aspect-ratio: 1 / 1;
+}
+
+.hero-card {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: #cfe2f1;
+  box-shadow: 0 22px 55px rgba(23, 44, 66, 0.22);
+  animation: floaty 7s ease-in-out infinite;
+}
+
+.hero-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-card:nth-child(1) {
+  top: 4%;
+  left: 0;
+  width: 54%;
+  aspect-ratio: 16 / 10;
+  transform: rotate(-7deg);
+  animation-delay: -0.4s;
+}
+
+.hero-card:nth-child(2) {
+  top: 0;
+  right: 0;
+  width: 46%;
+  aspect-ratio: 16 / 10;
+  transform: rotate(6deg);
+  animation-delay: -2.2s;
+}
+
+.hero-card:nth-child(3) {
+  top: 35%;
+  left: 25%;
+  z-index: 3;
+  width: 52%;
+  aspect-ratio: 16 / 10;
+  transform: rotate(2deg);
+  animation-delay: -4.1s;
+}
+
+.hero-card:nth-child(4) {
+  bottom: 3%;
+  left: 0;
+  width: 44%;
+  aspect-ratio: 16 / 10;
+  transform: rotate(-4deg);
+  animation-delay: -1.3s;
+}
+
+.hero-card:nth-child(5) {
+  bottom: 6%;
+  right: 1%;
+  width: 45%;
+  aspect-ratio: 16 / 10;
+  transform: rotate(8deg);
+  animation-delay: -3.2s;
+}
+
+.hero-badge {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  bottom: 6%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 14px 34px rgba(23, 44, 66, 0.18);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.hero-badge .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2F9E68;
+  box-shadow: 0 0 0 4px rgba(47, 158, 104, 0.18);
+}
+
+@keyframes floaty {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -11px; }
+}
+
+/* ============================= SECTIONS ============================= */
+.section {
+  position: relative;
+  padding: clamp(76px, 10vw, 132px) 0;
+}
+
+.section-head {
+  max-width: 780px;
+}
+
+.section-title {
+  margin-top: 18px;
+  font-size: clamp(34px, 4.8vw, 62px);
+  font-weight: 550;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+
+.section-title em {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.section-lead {
+  max-width: 60ch;
+  margin-top: 18px;
+  color: var(--sub-grey);
+  font-size: clamp(15px, 1.25vw, 18px);
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+/* Services */
+.services-band {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(360px, 46vw, 520px);
+  margin-top: clamp(32px, 5vw, 56px);
+  padding: clamp(24px, 4vw, 48px);
+  overflow: hidden;
+  border-radius: 28px;
+  box-shadow: 0 30px 80px rgba(31, 68, 102, 0.18);
+}
+
+.services-video {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.85);
+}
+
+.services-band::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(18, 40, 60, 0.04) 20%, rgba(14, 32, 50, 0.62) 100%);
+}
+
+.services-band-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 780px;
+  color: #fff;
+}
+
+.services-band h3 {
+  max-width: 22ch;
+  font-size: clamp(28px, 3.8vw, 50px);
+  font-weight: 550;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.28);
+}
+
+.services-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.services-chips span {
+  padding: 8px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.service-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 26px 24px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: 0 10px 30px rgba(42, 77, 108, 0.06);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), background-color 0.35s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  background: #fff;
+  box-shadow: 0 22px 50px rgba(42, 77, 108, 0.13);
+}
+
+.service-icon {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border-radius: 13px;
+  background: var(--tint, rgba(140, 188, 236, 0.4));
+  color: #22303c;
+}
+
+.service-icon svg {
+  width: 23px;
+  height: 23px;
+}
+
+.service-card h3 {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.service-card p {
+  color: var(--sub-grey);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.service-num {
+  position: absolute;
+  top: 26px;
+  right: 24px;
+  color: #5E7183;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+/* Process */
+.process {
+  background: linear-gradient(180deg, rgba(234, 243, 248, 0) 0%, rgba(234, 243, 248, 0.9) 24%, rgba(234, 243, 248, 0.9) 76%, rgba(234, 243, 248, 0) 100%);
+}
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 42px);
+  margin-top: clamp(36px, 5vw, 56px);
+}
+
+.step {
+  position: relative;
+  padding-top: 24px;
+  border-top: 1px solid rgba(23, 28, 37, 0.16);
+}
+
+.step::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 36px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--ink);
+}
+
+.step-num {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(34px, 3.2vw, 44px);
+  font-weight: 400;
+  line-height: 1;
+  color: #416E9D;
+}
+
+.step h3 {
+  margin-top: 14px;
+  font-size: clamp(19px, 1.8vw, 23px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.step p {
+  max-width: 36ch;
+  margin-top: 10px;
+  color: var(--sub-grey);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.62;
+}
+
+/* About */
+.about {
+  background: linear-gradient(155deg, #EAF3F8 0%, var(--bg) 72%);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  align-items: center;
+  gap: clamp(36px, 6vw, 92px);
+}
+
+.about-title {
+  margin-top: 18px;
+  font-size: clamp(36px, 4.6vw, 62px);
+  font-weight: 550;
+  line-height: 1.02;
+  letter-spacing: -0.05em;
+}
+
+.about-description {
+  max-width: 58ch;
+  margin-top: 22px;
+  color: var(--sub-grey);
+  font-size: clamp(16px, 1.3vw, 18px);
+  font-weight: 400;
+  line-height: 1.68;
+}
+
+.about-card {
+  padding: clamp(26px, 3.4vw, 42px);
+  border: 1px solid rgba(255, 255, 255, 0.84);
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.58);
+  box-shadow: 0 24px 70px rgba(42, 77, 108, 0.1);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.about-card-label {
+  color: #53697F;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.18em;
+}
+
+.about-card-intro {
+  margin-top: 16px;
+  font-size: clamp(20px, 1.9vw, 26px);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.028em;
+}
+
+.about-capabilities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.about-capabilities li {
+  padding: 9px 13px;
+  border: 1px solid rgba(31, 36, 48, 0.1);
+  border-radius: 999px;
+  background: rgba(220, 234, 245, 0.72);
+  color: #34485C;
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+/* ============================= CONTACT ============================= */
+.contact-section {
+  padding: 24px;
+  background: var(--bg);
+}
+
+.contact-frame {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: min(820px, calc(100svh - 48px));
+  overflow: hidden;
+  border-radius: 28px;
+  background: #23394c;
+  color: #fff;
+}
+
+.contact-video,
+.contact-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.contact-video {
+  z-index: -2;
+  object-fit: cover;
+}
+
+.contact-shade {
+  z-index: -1;
+  background: linear-gradient(115deg, rgba(15, 28, 42, 0.54), rgba(17, 31, 45, 0.24) 55%, rgba(15, 28, 42, 0.48));
+}
+
+.contact-content {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  padding: clamp(24px, 3.4vw, 48px);
+}
+
+.contact-spacer {
+  flex: 1 1 auto;
+  min-height: 24px;
+}
+
+.contact-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(28px, 4vw, 64px);
+}
+
+.contact-headline {
+  max-width: 700px;
+  flex: 1 1 auto;
+  padding-bottom: 12px;
+  color: #fff;
+  font-size: clamp(36px, 4.4vw, 64px);
+  font-weight: 550;
+  line-height: 1.03;
+  letter-spacing: -0.055em;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.24);
+}
+
+.contact-headline em {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.02em;
+}
+
+.contact-card {
+  width: min(460px, 44%);
+  flex: 0 0 min(460px, 44%);
+  padding: clamp(18px, 1.8vw, 24px);
+  overflow: hidden;
+  border-radius: 26px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 28px 80px rgba(6, 19, 30, 0.34);
+}
+
+.contact-card h2 {
+  font-size: clamp(21px, 1.9vw, 25px);
+  font-weight: 650;
+  letter-spacing: -0.04em;
+}
+
+.contact-card h2 span {
+  display: inline-block;
+  margin-left: 4px;
+}
+
+.contact-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 13px;
+  padding: 9px 12px;
+  border-radius: 16px;
+  background: #F4F6F8;
+}
+
+.contact-meta-copy { min-width: 0; }
+
+.contact-meta-label,
+.contact-meta-value { display: block; }
+
+.contact-meta-label {
+  color: #5F6A74;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.contact-meta-value {
+  margin-top: 3px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.contact-meta-icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  border-radius: 11px;
+  background: #E4EFF8;
+  color: #315879;
+}
+
+.contact-meta-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.contact-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+  color: #6B7278;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.contact-divider::before,
+.contact-divider::after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: #E7E9EC;
+}
+
+.contact-form,
+.contact-form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contact-form-label {
+  color: #222832;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.contact-input-row {
+  display: flex;
+  gap: 9px;
+}
+
+.contact-input,
+.contact-textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #E0E3E6;
+  border-radius: 12px;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 13px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-input::placeholder,
+.contact-textarea::placeholder { color: #6B747C; }
+
+.contact-input:focus,
+.contact-textarea:focus {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(31, 36, 48, 0.1);
+}
+
+.contact-textarea { resize: vertical; }
+
+.contact-services-label {
+  margin-bottom: -5px;
+  color: #434B54;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.contact-service-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.contact-service-tag {
+  padding: 7px 10px;
+  border: 1px solid #E0E3E6;
+  border-radius: 9px;
+  background: #fff;
+  color: #4E5660;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 550;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.contact-service-tag:hover {
+  border-color: #9CA5AE;
+  transform: translateY(-1px);
+}
+
+.contact-service-tag[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: #EDF0F3;
+  color: var(--ink);
+}
+
+.contact-submit {
+  width: 100%;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--ink);
+  color: #fff;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 650;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.contact-submit:hover { background: #303A49; }
+
+.contact-submit:disabled {
+  cursor: wait;
+  opacity: 0.62;
+}
+
+.contact-success[hidden] { display: none; }
+
+.contact-success {
+  display: flex;
+  min-height: 310px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+}
+
+.contact-success-mark {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 50%;
+  background: #ECF8F0;
+  color: #26844A;
+  font-size: 24px;
+}
+
+.contact-success h3 {
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.contact-success p {
+  color: #6C747D;
+  font-size: 13px;
+}
+
+/* ============================= FOOTER ============================= */
+.site-footer {
+  position: relative;
+  z-index: 1;
+  margin-top: 52px;
+  overflow: hidden;
+  border-top: 1px solid rgba(83, 105, 127, 0.16);
+  border-radius: 30px 30px 0 0;
+  background: linear-gradient(140deg, #DCEAF5 0%, #D2E3F1 54%, #C4D9EA 100%);
+  color: var(--ink);
+}
+
+.footer-shell {
+  width: min(1240px, 100%);
+  margin: 0 auto;
+  padding: clamp(42px, 6vw, 76px) clamp(22px, 5vw, 64px) 22px;
+}
+
+.footer-main {
+  display: grid;
+  grid-template-columns: minmax(240px, 1.35fr) minmax(0, 2fr);
+  gap: clamp(42px, 8vw, 112px);
+}
+
+.footer-brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-decoration: none;
+}
+
+.footer-logo-frame {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 13px;
+  background: var(--ink);
+}
+
+.footer-logo-frame img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.footer-brand-copy {
+  max-width: 350px;
+  margin-top: 20px;
+  color: #465B6E;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.75;
+}
+
+.footer-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.footer-cta svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 180ms ease;
+}
+
+.footer-cta:hover svg { transform: translateX(4px); }
+
+.footer-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 4vw, 48px);
+}
+
+.footer-column h2 {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.footer-column ul {
+  display: grid;
+  gap: 13px;
+  margin-top: 20px;
+  list-style: none;
+}
+
+.footer-column a {
+  color: #465B6E;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.footer-column a:hover { color: var(--ink); }
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: clamp(38px, 6vw, 68px);
+  padding-top: 18px;
+  border-top: 1px solid rgba(83, 105, 127, 0.2);
+  color: #465B6E;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.footer-bottom a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* ============================= MODAL ============================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(18, 20, 27, 0.62);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.28s ease, visibility 0s linear 0.28s;
+}
+
+.modal-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.28s ease, visibility 0s linear 0s;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 680px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 32px;
+  border-radius: 20px;
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 0 24px 64px rgba(18, 20, 27, 0.32);
+  transform: translateY(14px) scale(0.98);
+  transition: transform 0.28s ease;
+}
+
+.modal-backdrop.open .modal-card {
+  transform: translateY(0) scale(1);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.modal-title {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.modal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(31, 36, 48, 0.14);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal-close:hover { background: rgba(31, 36, 48, 0.08); }
+
+.modal-sub {
+  margin-bottom: 20px;
+  color: var(--sub-grey);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.cap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.cap-item {
+  padding: 14px 16px;
+  border: 1px solid rgba(31, 36, 48, 0.08);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.65);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.cap-item:hover,
+.cap-item.selected {
+  border-color: var(--ink);
+  background: #FFFFFF;
+}
+
+.cap-item strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cap-item span {
+  display: block;
+  color: var(--sub-grey);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.inquiry-form {
+  display: grid;
+  gap: 12px;
+}
+
+.inquiry-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.inquiry-input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid rgba(31, 36, 48, 0.16);
+  border-radius: 10px;
+  background: #FFFFFF;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.inquiry-input:focus {
+  outline: 2px solid var(--harbour);
+  border-color: transparent;
+}
+
+.inquiry-submit {
+  height: 44px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  justify-self: start;
+}
+
+.inquiry-submit:hover { background: var(--cta-hover); }
+
+.inquiry-status {
+  min-height: 18px;
+  color: var(--slate);
+  font-size: 13px;
+}
+
+/* ============================= REVEAL ============================= */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(30px);
+  filter: blur(7px);
+  transition:
+    opacity 0.85s var(--ease),
+    transform 0.85s var(--ease),
+    filter 0.85s var(--ease);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform, filter;
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* ============================= RESPONSIVE ============================= */
+@media (max-width: 1024px) {
+  .hero h1 { font-size: clamp(46px, 7.6vw, 88px); }
+
+  .hero-collage { max-width: 480px; }
+
+  .about-grid { gap: 44px; }
+}
+
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+
+  .mobile-nav-toggle {
+    display: inline-flex;
+    margin-left: auto;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 16px;
+    right: 16px;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px;
+    border: 1px solid rgba(23, 28, 37, 0.1);
+    border-radius: 18px;
+    background: #EAF3F8;
+    box-shadow: 0 20px 48px rgba(23, 28, 37, 0.16);
+  }
+
+  .nav-links.open { display: flex; }
+
+  .nav-links a {
+    padding: 13px 14px;
+    border-radius: 10px;
+    font-size: 15px;
+    color: var(--ink);
+  }
+
+  .nav-links a::after { display: none; }
+
+  .nav-links a:hover,
+  .nav-links a.active { background: rgba(140, 188, 236, 0.22); }
+
+  .hero {
+    min-height: auto;
+    padding: calc(var(--nav-h) + 48px) 0 64px;
+  }
+
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+  }
+
+  .hero-copy {
+    width: 100%;
+    max-width: 640px;
+    min-width: 0;
+  }
+
+  .hero-visual {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .hero-collage {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    aspect-ratio: auto;
+    gap: 14px;
+    padding: 10px 4px 18px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .hero-collage .hero-card {
+    position: relative;
+    inset: auto;
+    flex: 0 0 min(64vw, 300px);
+    width: auto;
+    aspect-ratio: 16 / 10;
+    transform: none;
+    animation: none;
+    scroll-snap-align: center;
+  }
+
+  .hero-badge { display: none; }
+
+  .service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .process-grid {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .step p { max-width: 52ch; }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .about-card { max-width: 640px; }
+
+  .contact-card {
+    width: 100%;
+    flex: 0 0 auto;
+  }
+
+  .contact-bottom {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  .contact-headline {
+    max-width: 560px;
+    padding: 0;
+  }
+
+  .contact-frame {
+    min-height: auto;
+  }
+
+  .contact-content {
+    min-height: min(720px, calc(100svh - 48px));
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+
+  .footer-brand-copy { max-width: 480px; }
+}
+
+@media (max-width: 760px) {
+  :root { --nav-h: 70px; }
+
+  .nav { padding: 0 16px; gap: 10px; }
+
+  .nav-logo img { height: 34px; }
+
+  .nav-brand-text { font-size: 13px; }
+
+  .nav-cta {
+    height: 40px;
+    padding: 0 12px 0 14px;
+    border-radius: 11px;
+    font-size: 12px;
+  }
+
+  .nav-cta svg { width: 14px; height: 14px; }
+
+  .site-footer {
+    margin-top: 30px;
+    border-radius: 22px 22px 0 0;
+  }
+
+  .footer-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 32px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding-top: calc(var(--nav-h) + 26px);
+    padding-bottom: 48px;
+  }
+
+  .hero-grid { gap: 34px; }
+
+  .hero h1 { font-size: clamp(42px, 12vw, 60px); }
+
+  .hero-lead { margin-top: 20px; }
+
+  .hero-actions {
+    gap: 10px;
+    margin-top: 26px;
+  }
+
+  .hero-meta { margin-top: 26px; }
+
+  .btn,
+  .btn-ghost {
+    height: 50px;
+    padding: 0 18px;
+    font-size: 14px;
+  }
+
+  .hero-meta { gap: 10px 18px; font-size: 12px; }
+
+  .section { padding: 68px 0; }
+
+  .services-band {
+    border-radius: 22px;
+    min-height: 380px;
+  }
+
+  .service-grid { grid-template-columns: 1fr; }
+
+  .contact-section { padding: 14px; }
+
+  .contact-frame { border-radius: 22px; }
+
+  .contact-content {
+    min-height: min(760px, calc(100svh - 28px));
+    padding: 20px;
+  }
+
+  .contact-headline { font-size: clamp(38px, 10vw, 56px); }
+
+  .contact-card {
+    padding: 18px;
+    border-radius: 21px;
+  }
+
+  .modal-card { padding: 22px; }
+
+  .cap-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .inquiry-row { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .contact-input-row { flex-direction: column; }
+
+  .contact-service-tag {
+    padding: 8px 10px;
+    font-size: 10px;
+  }
+
+  .footer-links {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 14px;
+  }
+
+  .footer-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+/* ============================= REDUCED MOTION ============================= */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  .hero-card { animation: none; }
+}
+</style>
+<noscript>
+  <style>
+    [data-reveal] { opacity: 1 !important; transform: none !important; filter: none !important; }
+    .nav-links { display: flex !important; }
+    .mobile-nav-toggle { display: none !important; }
+  </style>
+</noscript>
+</head>
+<body id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Fixed Navigation -->
+<nav class="nav" id="nav" aria-label="Primary navigation">
+  <a class="nav-logo" id="navLogo" href="#top" aria-label="Kaivex home">
+    <img src="kaivex-icon-trans.png" alt="" width="40" height="40">
+    <span class="nav-brand-text">KAIVEX</span>
+  </a>
+
+  <button type="button" class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">
+    <svg class="icon-open" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </svg>
+    <svg class="icon-close" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </svg>
+  </button>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#top" data-nav="top" class="active">Home</a></li>
+    <li><a href="#services" data-nav="services">Services</a></li>
+    <li><a href="#about" data-nav="about">About</a></li>
+    <li><a href="#contact" data-nav="contact">Contact</a></li>
+  </ul>
+
+  <a class="nav-cta" href="#contact">
+    Build with us
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path d="M3 10h13M10 4l6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </a>
+</nav>
+
+<main id="main">
+
+  <!-- ============================= HERO ============================= -->
+  <header class="hero" id="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy" id="heroCopy">
+        <span class="eyebrow" data-reveal>AI · Web · Mobile · Vision</span>
+        <h1 data-reveal data-delay="80">Software<br>That <em>Ships</em></h1>
+        <p class="hero-lead" data-reveal data-delay="160">
+          Kaivex designs and engineers AI, web, and mobile products that make it out of the deck and into the real world.
+        </p>
+        <div class="hero-actions" data-reveal data-delay="240">
+          <a class="btn" href="#contact">
+            Start a project
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M3 10h13M10 4l6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <button type="button" class="btn-ghost" data-open-modal>
+            Explore solutions
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+        <ul class="hero-meta" data-reveal data-delay="320">
+          <li>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Senior engineers
+          </li>
+          <li>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Production-ready
+          </li>
+          <li>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            End-to-end delivery
+          </li>
+        </ul>
+      </div>
+
+      <div class="hero-visual" id="heroVisual" aria-hidden="true">
+        <div class="hero-collage" data-reveal data-delay="120">
+          <figure class="hero-card"><img src="assets/hero-card-01.webp" alt="" width="640" height="400"></figure>
+          <figure class="hero-card"><img src="assets/hero-card-02.webp" alt="" width="640" height="400"></figure>
+          <figure class="hero-card"><img src="assets/hero-card-03.webp" alt="" width="640" height="400"></figure>
+          <figure class="hero-card"><img src="assets/hero-card-04.webp" alt="" width="640" height="400"></figure>
+          <figure class="hero-card"><img src="assets/hero-card-05.webp" alt="" width="640" height="400"></figure>
+        </div>
+        <div class="hero-badge">
+          <span class="dot"></span>
+          Shipping real products, not prototypes
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================= SERVICES ============================= -->
+  <section class="section" id="services" data-nav-section="services">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow" data-reveal>What we build</span>
+        <h2 class="section-title" data-reveal data-delay="80">Services that turn ideas into <em>working software.</em></h2>
+        <p class="section-lead" data-reveal data-delay="150">
+          One team across product thinking, design, and engineering — so strategy, interface, and code move together.
+        </p>
+      </div>
+
+      <div class="services-band" data-reveal>
+        <video class="services-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1">
+          <source src="White_clouds_drifting_in_sky_232d021e_1080p.mp4" type="video/mp4">
+        </video>
+        <div class="services-band-inner">
+          <h3>From first sketch to shipped system.</h3>
+          <div class="services-chips">
+            <span>Discovery</span>
+            <span>Product design</span>
+            <span>Engineering</span>
+            <span>Launch</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-grid">
+        <article class="service-card" data-reveal>
+          <span class="service-num">01</span>
+          <span class="service-icon" style="--tint: rgba(221, 173, 149, 0.45);" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l1.7 4.9L18.6 9.6l-4.9 1.7L12 16.2l-1.7-4.9L5.4 9.6l4.9-1.7L12 3zM18.5 15l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9.9-2.6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          </span>
+          <h3>AI &amp; Machine Learning</h3>
+          <p>LLM workflows, predictive models, and production MLOps pipelines built around your data.</p>
+        </article>
+
+        <article class="service-card" data-reveal data-delay="70">
+          <span class="service-num">02</span>
+          <span class="service-icon" style="--tint: rgba(140, 188, 236, 0.42);" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M8 6L3 12l5 6M16 6l5 6-5 6M13.5 4l-3 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <h3>Web Engineering</h3>
+          <p>High-performance web apps, SaaS platforms, and scalable cloud APIs.</p>
+        </article>
+
+        <article class="service-card" data-reveal data-delay="140">
+          <span class="service-num">03</span>
+          <span class="service-icon" style="--tint: rgba(176, 174, 198, 0.45);" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="7" y="2.5" width="10" height="19" rx="2.4" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </span>
+          <h3>Mobile Apps</h3>
+          <p>Native and cross-platform iOS and Android products built for speed.</p>
+        </article>
+
+        <article class="service-card" data-reveal data-delay="210">
+          <span class="service-num">04</span>
+          <span class="service-icon" style="--tint: rgba(186, 217, 230, 0.6);" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6"/></svg>
+          </span>
+          <h3>Computer Vision</h3>
+          <p>Real-time detection, inspection, segmentation, and edge inference.</p>
+        </article>
+
+        <article class="service-card" data-reveal data-delay="280">
+          <span class="service-num">05</span>
+          <span class="service-icon" style="--tint: rgba(235, 201, 174, 0.55);" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.8l8.2 4.6v9.2L12 21.2l-8.2-4.6V7.4L12 2.8z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3.8 7.4L12 12l8.2-4.6M12 12v9.2" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          </span>
+          <h3>Custom Software</h3>
+          <p>End-to-end internal tools, integrations, and bespoke architecture.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= PROCESS ============================= -->
+  <section class="section process" aria-labelledby="processTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow" data-reveal>How we work</span>
+        <h2 class="section-title" id="processTitle" data-reveal data-delay="80">From concept to product, built through real engineering.</h2>
+      </div>
+
+      <div class="process-grid">
+        <div class="step" data-reveal>
+          <span class="step-num">01</span>
+          <h3>Discover</h3>
+          <p>We map the problem, the users, and the constraints before writing a line of code.</p>
+        </div>
+        <div class="step" data-reveal data-delay="90">
+          <span class="step-num">02</span>
+          <h3>Design &amp; build</h3>
+          <p>Small senior teams ship in tight loops, putting working software in your hands early.</p>
+        </div>
+        <div class="step" data-reveal data-delay="180">
+          <span class="step-num">03</span>
+          <h3>Launch &amp; scale</h3>
+          <p>We harden, measure, and support the product as it meets real usage and grows.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= ABOUT ============================= -->
+  <section class="section about" id="about" data-nav-section="about">
+    <div class="wrap about-grid">
+      <div>
+        <span class="eyebrow" data-reveal>About Kaivex</span>
+        <h2 class="about-title" data-reveal data-delay="80">We make complex ideas work in the real world.</h2>
+        <p class="about-description" data-reveal data-delay="150">
+          Kaivex is a software company building thoughtful digital products and practical intelligent systems. We work with teams to turn ideas into reliable software — from the first prototype to the system running in production.
+        </p>
+      </div>
+
+      <aside class="about-card" aria-label="Kaivex capabilities" data-reveal data-delay="120">
+        <p class="about-card-label">WHAT WE BUILD</p>
+        <p class="about-card-intro">Technology shaped around the problem, the people, and the way your business works.</p>
+        <ul class="about-capabilities">
+          <li>AI &amp; machine learning</li>
+          <li>Web platforms</li>
+          <li>Mobile applications</li>
+          <li>Computer vision</li>
+          <li>Custom software</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============================= CONTACT ============================= -->
+  <section class="contact-section" id="contact" data-nav-section="contact" aria-labelledby="contactTitle">
+    <div class="contact-frame">
+      <video class="contact-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1">
+        <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260602_150901_c45b90ec-18d7-42ff-90e2-b95d7109e330.mp4" type="video/mp4">
+      </video>
+      <div class="contact-shade" aria-hidden="true"></div>
+      <div class="contact-content">
+        <div class="contact-spacer" aria-hidden="true"></div>
+        <div class="contact-bottom">
+          <h2 class="contact-headline" id="contactTitle" data-reveal>We craft bold ideas<br>and ship them as <em>products.</em></h2>
+          <div class="contact-card" data-reveal data-delay="100">
+            <h2>Say hello! <span aria-hidden="true">✦</span></h2>
+            <div class="contact-meta">
+              <div class="contact-meta-copy">
+                <span class="contact-meta-label">Project inquiries</span>
+                <span class="contact-meta-value">Tell us what you're looking to build</span>
+              </div>
+              <span class="contact-meta-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M4 6.5h16v11H4zM4.5 7l7.5 6 7.5-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+            <div class="contact-divider"><span>OR</span></div>
+            <form class="contact-form" id="contactForm">
+              <div class="contact-form-fields" id="contactFormFields">
+                <label class="contact-form-label" for="contactMessage">Tell us about your vision</label>
+                <div class="contact-input-row">
+                  <input class="contact-input" type="text" id="contactName" name="name" placeholder="Full name" autocomplete="name" required>
+                  <input class="contact-input" type="email" id="contactEmail" name="email" placeholder="Email" autocomplete="email" required>
+                </div>
+                <textarea class="contact-textarea" id="contactMessage" name="message" rows="3" placeholder="What are you looking to build or improve..." required></textarea>
+                <span class="contact-services-label">I need help with...</span>
+                <div class="contact-service-list" aria-label="Select services">
+                  <button class="contact-service-tag" type="button" aria-pressed="false">AI &amp; ML</button>
+                  <button class="contact-service-tag" type="button" aria-pressed="false">Web Development</button>
+                  <button class="contact-service-tag" type="button" aria-pressed="false">Mobile Apps</button>
+                  <button class="contact-service-tag" type="button" aria-pressed="false">Computer Vision</button>
+                  <button class="contact-service-tag" type="button" aria-pressed="false">Custom Software</button>
+                  <button class="contact-service-tag" type="button" aria-pressed="false">Other</button>
+                </div>
+                <button class="contact-submit" id="contactSubmit" type="submit">Send my message</button>
+              </div>
+              <div class="contact-success" id="contactSuccess" role="status" aria-live="polite" hidden>
+                <span class="contact-success-mark" aria-hidden="true">✓</span>
+                <h3>You're all set!</h3>
+                <p>Expect a reply within 24 hours.</p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" aria-label="Kaivex footer">
+  <div class="footer-shell">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="footer-brand-lockup" href="#top" aria-label="Kaivex home">
+          <span class="footer-logo-frame"><img src="kaivex-icon-trans.png" alt="" width="36" height="36"></span>
+          <span>KAIVEX</span>
+        </a>
+        <p class="footer-brand-copy">We build thoughtful software for the real world, from AI and computer vision to web, mobile, and custom digital products.</p>
+        <a class="footer-cta" href="#contact">
+          Build with us
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13M10 4l6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <div class="footer-links">
+        <nav class="footer-column" aria-label="Company links">
+          <h2>Company</h2>
+          <ul>
+            <li><a href="#top">Home</a></li>
+            <li><a href="#about">About Kaivex</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-column" aria-label="Services links">
+          <h2>What we build</h2>
+          <ul>
+            <li><a href="#services">AI &amp; machine learning</a></li>
+            <li><a href="#services">Web &amp; mobile apps</a></li>
+            <li><a href="#services">Computer vision</a></li>
+            <li><a href="#services">Custom software</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-column" aria-label="Project links">
+          <h2>Start a project</h2>
+          <ul>
+            <li><a href="#contact">Project inquiries</a></li>
+            <li><a href="#contact">Tell us your idea</a></li>
+            <li><a href="#services">Explore solutions</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="footerYear">2026</span> Kaivex. All rights reserved.</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Solutions & Inquiry Modal -->
+<div class="modal-backdrop" id="solutionsModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3 class="modal-title" id="modalTitle">Kaivex Capabilities</h3>
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close dialog">&times;</button>
+    </div>
+    <p class="modal-sub">Select a practice area to tailor your project brief. Our engineering teams ship production web platforms, mobile apps, AI/ML pipelines, computer vision models, and custom software.</p>
+    <div class="cap-grid" id="capGrid">
+      <button type="button" class="cap-item selected" data-cap="Web Engineering">
+        <strong>Web Engineering</strong>
+        <span>High-performance web apps, SaaS platforms, and scalable cloud APIs.</span>
+      </button>
+      <button type="button" class="cap-item" data-cap="Mobile App Dev">
+        <strong>Mobile App Dev</strong>
+        <span>Native &amp; cross-platform iOS and Android products built for speed.</span>
+      </button>
+      <button type="button" class="cap-item" data-cap="AI &amp; Machine Learning">
+        <strong>AI &amp; Machine Learning</strong>
+        <span>LLM workflows, predictive models, and production MLOps pipelines.</span>
+      </button>
+      <button type="button" class="cap-item" data-cap="Computer Vision">
+        <strong>Computer Vision</strong>
+        <span>Real-time detection, inspection, segmentation, and edge inference.</span>
+      </button>
+      <button type="button" class="cap-item" data-cap="Custom Solutions">
+        <strong>Custom Solutions</strong>
+        <span>End-to-end internal tools, integrations, and bespoke architecture.</span>
+      </button>
+    </div>
+    <form class="inquiry-form" id="inquiryForm">
+      <div class="inquiry-row">
+        <input type="text" class="inquiry-input" id="inqName" placeholder="Your name" required>
+        <input type="email" class="inquiry-input" id="inqEmail" placeholder="Work email" required>
+      </div>
+      <textarea class="inquiry-input" id="inqBrief" rows="3" placeholder="Tell us about what you're building..." required></textarea>
+      <button type="submit" class="inquiry-submit">Request Proposal</button>
+      <div class="inquiry-status" id="inqStatus" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------------- Navigation ---------------- */
+  const nav = document.getElementById('nav');
+  const navMenu = document.getElementById('navLinks');
+  const navLinks = Array.from(navMenu.querySelectorAll('a'));
+  const mobileToggle = document.getElementById('mobileNavToggle');
+  const navCta = document.querySelector('.nav-cta');
+
+  function setMobileNav(open) {
+    navMenu.classList.toggle('open', open);
+    nav.classList.toggle('is-open', open);
+    mobileToggle.setAttribute('aria-expanded', String(open));
+    mobileToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+  }
+
+  mobileToggle.addEventListener('click', () => {
+    setMobileNav(!navMenu.classList.contains('open'));
+  });
+
+  navLinks.forEach((link) => {
+    link.addEventListener('click', () => setMobileNav(false));
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!navMenu.classList.contains('open')) return;
+    if (!nav.contains(e.target)) setMobileNav(false);
+  });
+
+  /* ---------------- Scroll reveal ---------------- */
+  const revealEls = Array.from(document.querySelectorAll('[data-reveal]'));
+
+  revealEls.forEach((el) => {
+    if (el.dataset.delay) {
+      el.style.setProperty('--reveal-delay', el.dataset.delay + 'ms');
+    }
+  });
+
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealEls.forEach((el) => el.classList.add('is-visible'));
+  } else {
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+    revealEls.forEach((el) => revealObserver.observe(el));
+  }
+
+  /* ---------------- Active nav link ---------------- */
+  const sectionEls = Array.from(document.querySelectorAll('[data-nav-section]'));
+  const navMap = {
+    services: 'services',
+    about: 'about',
+    contact: 'contact'
+  };
+
+  function setActiveNav(target) {
+    navLinks.forEach((a) => a.classList.toggle('active', a.dataset.nav === target));
+  }
+
+  if ('IntersectionObserver' in window) {
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const id = entry.target.id;
+        if (id === 'contact') {
+          setActiveNav('contact');
+        } else if (navMap[id]) {
+          setActiveNav(navMap[id]);
+        }
+      });
+    }, { rootMargin: '-42% 0px -52% 0px', threshold: 0 });
+
+    sectionEls.forEach((el) => navObserver.observe(el));
+  }
+
+  /* ---------------- Subtle hero parallax ---------------- */
+  const heroCopy = document.getElementById('heroCopy');
+  const heroVisual = document.getElementById('heroVisual');
+  let ticking = false;
+
+  function revealPassedElements() {
+    // Safety net for anchor jumps: anything the reader has passed is shown,
+    // so no section can stay hidden above the viewport.
+    for (const el of revealEls) {
+      if (el.classList.contains('is-visible')) continue;
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.95) {
+        el.classList.add('is-visible');
+      }
+    }
+  }
+
+  function onScrollFrame() {
+    ticking = false;
+    const y = window.scrollY || window.pageYOffset;
+    const vh = window.innerHeight;
+
+    nav.classList.toggle('is-scrolled', y > 8);
+    revealPassedElements();
+
+    if (reduceMotion || y > vh * 1.25) return;
+
+    const fade = Math.max(0, 1 - y / (vh * 0.82));
+    heroCopy.style.opacity = fade.toFixed(3);
+    heroCopy.style.transform = 'translate3d(0,' + (y * 0.035).toFixed(2) + 'px,0)';
+    heroVisual.style.transform = 'translate3d(0,' + (y * 0.075).toFixed(2) + 'px,0)';
+  }
+
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(onScrollFrame);
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScrollFrame();
+
+  if (reduceMotion) {
+    heroCopy.style.opacity = '';
+    heroCopy.style.transform = '';
+    heroVisual.style.transform = '';
+  }
+
+  /* ---------------- Modal ---------------- */
+  const solutionsModal = document.getElementById('solutionsModal');
+  const modalClose = document.getElementById('modalClose');
+  const capItems = Array.from(document.querySelectorAll('.cap-item'));
+  const inquiryForm = document.getElementById('inquiryForm');
+  const inqStatus = document.getElementById('inqStatus');
+  let selectedCap = 'Web Engineering';
+  let lastFocused = null;
+
+  function openModal() {
+    lastFocused = document.activeElement;
+    solutionsModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    modalClose.focus();
+  }
+
+  function closeModal() {
+    solutionsModal.classList.remove('open');
+    document.body.style.overflow = '';
+    if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+  }
+
+  document.querySelectorAll('[data-open-modal]').forEach((btn) => {
+    btn.addEventListener('click', openModal);
+  });
+
+  modalClose.addEventListener('click', closeModal);
+
+  solutionsModal.addEventListener('click', (e) => {
+    if (e.target === solutionsModal) closeModal();
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (solutionsModal.classList.contains('open')) closeModal();
+    setMobileNav(false);
+  });
+
+  capItems.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      capItems.forEach((b) => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedCap = btn.dataset.cap;
+      inqStatus.textContent = 'Selected focus: ' + selectedCap;
+    });
+  });
+
+  inquiryForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('inqName').value.trim();
+    inqStatus.textContent = 'Thanks, ' + (name || 'there') + '! Your ' + selectedCap + ' brief has been logged for the Kaivex team.';
+    inquiryForm.reset();
+  });
+
+  /* ---------------- Contact form ---------------- */
+  const contactForm = document.getElementById('contactForm');
+  const contactFormFields = document.getElementById('contactFormFields');
+  const contactSuccess = document.getElementById('contactSuccess');
+  const contactSubmit = document.getElementById('contactSubmit');
+  const serviceTags = Array.from(document.querySelectorAll('.contact-service-tag'));
+
+  serviceTags.forEach((tag) => {
+    tag.addEventListener('click', () => {
+      const selected = tag.getAttribute('aria-pressed') === 'true';
+      tag.setAttribute('aria-pressed', String(!selected));
+    });
+  });
+
+  contactForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    contactSubmit.disabled = true;
+    contactSubmit.textContent = 'Sending...';
+    await new Promise((resolve) => setTimeout(resolve, 900));
+    contactFormFields.hidden = true;
+    contactSuccess.hidden = false;
+  });
+
+  /* ---------------- Footer year ---------------- */
+  const yearEl = document.getElementById('footerYear');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  /* ---------------- Video playback safety ---------------- */
+  document.querySelectorAll('video').forEach((video) => {
+    const attempt = video.play();
+    if (attempt && typeof attempt.catch === 'function') attempt.catch(() => {});
+  });
+
+  /* ---------------- Nav CTA ---------------- */
+  if (navCta) {
+    navCta.addEventListener('click', () => setMobileNav(false));
+  }
+})();
+</script>
+</body>
+</html>
